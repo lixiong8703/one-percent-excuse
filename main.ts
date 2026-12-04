@@ -66,6 +66,9 @@ function gate(entry: string): void {
   if (entry.trim().length === 0) {
     throw new Error("gate failed: entry must not be blank");
   }
+  if (entry !== entry.trim()) {
+    throw new Error("gate failed: entry must not carry surrounding whitespace");
+  }
 }
 
 gate(ENTRY);
